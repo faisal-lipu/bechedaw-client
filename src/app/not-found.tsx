@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { ArrowLeft, SearchX } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+export default function NotFoundPage() {
+  return (
+    <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 text-center">
+      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <SearchX className="h-10 w-10" />
+      </div>
+      <p className="mt-6 text-sm font-bold uppercase tracking-widest text-primary">Error 404</p>
+      <h1 className="font-heading mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Page Not Found
+      </h1>
+      <p className="mt-3 max-w-md text-muted-foreground">
+        The listing or page you are looking for may have been removed, sold, or moved to another
+        location.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Link href="/" className={cn(buttonVariants({ size: "lg" }), "rounded-xl px-6")}>
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Homepage
+        </Link>
+        <Link
+          href="/listings"
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-xl px-6")}
+        >
+          Browse Listings
+        </Link>
+      </div>
+    </div>
+  );
+}
