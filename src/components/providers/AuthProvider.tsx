@@ -1,0 +1,92 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { apiFetch, clearCachedJwt } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
+import type { UserProfile } from "@/types/marketplace";
+
+interface AuthContextValue {
+  user: UserProfile | null;
+  isLoading: boolean;
+  refreshUser: () => Promise<UserProfile | null>;
+  signOut: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+async function fetchCurrentUser(): Promise<UserProfile | null> {
+  try {
+    const sessionRes = await authClient.getSession();
+    if (!sessionRes.data?.session) {
+      clearCachedJwt();
+      return null;
+    }
+
+    return await apiFetch<UserProfile>("/me", { authRequired: true });
+  } catch {
+    clearCachedJwt();
+    return null;
+  }
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const refreshUser = useCallback(async (): Promise<UserProfile | null> => {
+    const profile = await fetchCurrentUser();
+    setUser(profile);
+    setIsLoading(false);
+    return profile;
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetchCurrentUser().then((profile) => {
+      if (active) {
+        setUser(profile);
+        setIsLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSignOut = useCallback(async () => {
+    try {
+      await authClient.signOut();
+    } finally {
+      clearCachedJwt();
+      setUser(null);
+    }
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      user,
+      isLoading,
+      refreshUser,
+      signOut: handleSignOut,
+    }),
+    [user, isLoading, refreshUser, handleSignOut],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used inside an AuthProvider");
+  }
+  return context;
+}
