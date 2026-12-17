@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
+import { BechedawAssistant } from "@/components/ai/BechedawAssistant";
 import { LayoutShell } from "@/components/layout/LayoutShell";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <AuthProvider>
           <LayoutShell>{children}</LayoutShell>
+          <BechedawAssistant />
         </AuthProvider>
         <Toaster richColors position="top-right" />
       </body>
