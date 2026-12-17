@@ -47,7 +47,7 @@ const HOW_IT_WORKS = [
     step: "03",
     title: "Pay Securely Online",
     description:
-      "Checkout with confidence through SSLCommerz with server-side verification—zero risky transfers.",
+      "Checkout with confidence through Stripe or SSLCommerz with server-side verification—zero risky transfers.",
     icon: CreditCard,
   },
   {
@@ -75,7 +75,7 @@ const WHY_CHOOSE_ITEMS = [
   {
     title: "Secure Payments",
     description:
-      "Server-verified SSLCommerz transactions protect buyers and sellers until delivery is confirmed.",
+      "Server-verified Stripe and SSLCommerz transactions protect buyers and sellers until delivery is confirmed.",
     icon: CreditCard,
   },
   {
@@ -188,7 +188,7 @@ export function HomeClient() {
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Leave behind chaotic social media groups. Bechedaw.com connects verified local
               sellers and smart buyers in one moderated, searchable community marketplace backed by
-              SSLCommerz protection and AI-assisted discovery.
+              Stripe &amp; SSLCommerz protection and AI-assisted discovery.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

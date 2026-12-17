@@ -30,14 +30,14 @@ interface ChatMessage {
 const STARTER_PROMPTS = [
   "I need a used iPhone under 30,000 BDT in Dhaka",
   "Show me like-new furniture or office chairs",
-  "How does seller verification & SSLCommerz work?",
+  "How does seller verification & Stripe checkout work?",
 ];
 
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm **Bechedaw Assistant**. Describe what you're looking for (including budget or city), or ask me anything about buying, selling, conditions, or SSLCommerz payments!",
+    "Hi! I'm **Bechedaw Assistant**. Describe what you're looking for (including budget or city), or ask me anything about buying, selling, conditions, or Stripe & SSLCommerz payments!",
 };
 
 export function BechedawAssistant() {

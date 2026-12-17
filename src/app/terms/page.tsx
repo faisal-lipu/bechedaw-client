@@ -11,7 +11,7 @@ const TERMS_SECTIONS = [
   },
   {
     title: "3. Secure Payments & Refunds",
-    body: "All online payments are processed exclusively through SSLCommerz and verified server-side. Prices are enforced from database records. Refunds for eligible disputes are managed by platform administrators.",
+    body: "All online payments are processed securely through Stripe or SSLCommerz and verified server-side. Prices are enforced from database records. Refunds for eligible disputes are managed by platform administrators.",
   },
   {
     title: "4. Delivery Confirmation & Reviews",

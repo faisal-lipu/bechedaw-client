@@ -35,8 +35,8 @@ export default function ContactPage() {
           We&apos;re Here to Help
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Questions about seller verification, order disputes, or SSLCommerz payments? Reach out to
-          our support desk.
+          Questions about seller verification, order disputes, or online payments? Reach out to our
+          support desk.
         </p>
       </div>
 

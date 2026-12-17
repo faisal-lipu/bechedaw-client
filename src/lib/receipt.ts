@@ -30,7 +30,7 @@ export function downloadOrderReceipt(order: OrderItem) {
   const rows: Array<[string, string]> = [
     ["Order ID:", order._id],
     ["Transaction ID:", order.payment?.transactionId || "N/A"],
-    ["Payment Method:", (order.payment?.method || "SSLCommerz").toUpperCase()],
+    ["Payment Method:", (order.payment?.method || "Online Gateway").toUpperCase()],
     ["Payment Status:", order.paymentStatus.toUpperCase()],
     ["Order Status:", order.status.toUpperCase()],
     ["Order Date:", formatDate(order.createdAt)],

@@ -20,7 +20,7 @@ const PILLARS = [
   {
     title: "Protected Online Payments",
     description:
-      "Transactions run through SSLCommerz with server-side amount verification—replacing risky manual cash transfers.",
+      "Transactions run through Stripe and SSLCommerz with server-side amount verification—replacing risky manual cash transfers.",
     icon: CreditCard,
   },
   {
