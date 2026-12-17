@@ -29,6 +29,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/lib/format";
+import { initiateOrderPayment } from "@/lib/payment";
 import { downloadOrderReceipt } from "@/lib/receipt";
 import { cn } from "@/lib/utils";
 import type { OrderItem } from "@/types/marketplace";
@@ -62,14 +63,10 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
   const handlePayNow = async (orderId: string) => {
     setBusyId(orderId);
     try {
-      const session = await apiFetch<{ gatewayUrl: string }>("/payments/sslcommerz/init", {
-        method: "POST",
-        authRequired: true,
-        body: JSON.stringify({ orderId }),
-      });
+      const { session } = await initiateOrderPayment(orderId);
       window.location.href = session.gatewayUrl;
     } catch (err) {
-      toast.error((err as Error).message || "Could not start SSLCommerz payment.");
+      toast.error((err as Error).message || "Could not start payment session.");
     } finally {
       setBusyId(null);
     }

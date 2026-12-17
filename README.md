@@ -1,6 +1,6 @@
 # Bechedaw.com — Community Buy & Sell Marketplace (Frontend)
 
-**Bechedaw.com** is a full-stack, role-based community marketplace for buying and selling verified pre-owned goods in Bangladesh. It replaces chaotic social media groups with verified sellers, moderated listings, backend-driven search, SSLCommerz secure payments, verified buyer reviews, MongoDB aggregation analytics, and an AI shopping assistant (**Bechedaw Assistant**).
+**Bechedaw.com** is a full-stack, role-based community marketplace for buying and selling verified pre-owned goods in Bangladesh. It replaces chaotic social media groups with verified sellers, moderated listings, backend-driven search, Stripe & SSLCommerz secure payments, verified buyer reviews, MongoDB aggregation analytics, and an AI shopping assistant (**Bechedaw Assistant**).
 
 - **Live Site URL:** `https://bechedaw.vercel.app` *(update with your deployed Vercel URL)*
 - **Backend Repository:** `https://github.com/faisal-lipu/bechedaw-server`
@@ -12,7 +12,7 @@
 - **Role-Based Access Control (Admin, Seller, User/Buyer):** Separate protected dashboards (`/dashboard/user`, `/dashboard/seller`, `/dashboard/admin`), with pending seller approval gating.
 - **BetterAuth + JWT Security:** Persistent sessions across reloads with automatic JWT Bearer token attachment for Express API calls.
 - **Advanced Search, Filter, Sort & Pagination:** MongoDB-backed keyword search, category, price range, condition, location, sorting (`newest`, `price_asc`, `price_desc`, `popular`), and multi-page pagination.
-- **SSLCommerz Payment Workflow:** Server-enforced database pricing, session initialization, server-side validation, order lifecycle (`pending` -> `confirmed` -> `shipped` -> `delivered`), and downloadable **PDF Receipts**.
+- **Stripe & SSLCommerz Payment Workflow:** Server-enforced database pricing, Stripe Checkout / SSLCommerz session initialization, server-side verification, order lifecycle (`pending` -> `confirmed` -> `shipped` -> `delivered`), and downloadable **PDF Receipts**.
 - **Bechedaw Assistant (Gemini AI):** Conversational shopping guide grounded on live, safe marketplace listings.
 - **Analytics & Optional Distinction Features:** Interactive Recharts dashboards, wishlist with price-drop notifications, seller featured listing promotion, and downloadable PDF payment receipts.
 

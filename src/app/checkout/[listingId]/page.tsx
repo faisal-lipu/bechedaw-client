@@ -13,6 +13,14 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, getConditionMeta } from "@/lib/format";
+import {
+  fetchPaymentMethods,
+  getPaymentMethodLabel,
+  initiateOrderPayment,
+  resolveDefaultPaymentMethod,
+  type AvailablePaymentMethods,
+  type PaymentMethod,
+} from "@/lib/payment";
 import { cn } from "@/lib/utils";
 import type { Listing, OrderItem } from "@/types/marketplace";
 
@@ -24,6 +32,11 @@ export default function CheckoutPage() {
   const [listing, setListing] = useState<Listing | null>(null);
   const [loadingListing, setLoadingListing] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [availableMethods, setAvailableMethods] = useState<AvailablePaymentMethods>({
+    stripe: true,
+    sslcommerz: false,
+  });
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("stripe");
 
   const [fullNameInput, setFullNameInput] = useState<string | null>(null);
   const [phoneInput, setPhoneInput] = useState<string | null>(null);
@@ -40,6 +53,18 @@ export default function CheckoutPage() {
       router.replace(`/login?redirect=/checkout/${params?.listingId}`);
     }
   }, [user, authLoading, params?.listingId, router]);
+
+  useEffect(() => {
+    let active = true;
+    fetchPaymentMethods().then((methods) => {
+      if (!active) return;
+      setAvailableMethods(methods);
+      setPaymentMethod(resolveDefaultPaymentMethod(methods));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!params?.listingId) return;
@@ -89,17 +114,9 @@ export default function CheckoutPage() {
         }),
       });
 
-      const paymentSession = await apiFetch<{ gatewayUrl: string; transactionId: string }>(
-        "/payments/sslcommerz/init",
-        {
-          method: "POST",
-          authRequired: true,
-          body: JSON.stringify({ orderId: order._id }),
-        },
-      );
-
-      toast.success("Redirecting to SSLCommerz secure payment gateway...");
-      window.location.href = paymentSession.gatewayUrl;
+      const { method, session } = await initiateOrderPayment(order._id, paymentMethod);
+      toast.success(`Redirecting to ${getPaymentMethodLabel(method)} secure checkout...`);
+      window.location.href = session.gatewayUrl;
     } catch (error) {
       const message = (error as Error).message || "Could not start payment session.";
       toast.error(message);
@@ -238,11 +255,62 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                <div className="space-y-2">
+                  <span className="text-sm font-medium">Payment Method</span>
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    {(
+                      [
+                        {
+                          id: "stripe" as const,
+                          title: "Stripe",
+                          subtitle: availableMethods.stripe
+                            ? "Card checkout (Visa / Mastercard)"
+                            : "Add STRIPE_SECRET_KEY in server .env",
+                          configured: availableMethods.stripe,
+                        },
+                        {
+                          id: "sslcommerz" as const,
+                          title: "SSLCommerz",
+                          subtitle: availableMethods.sslcommerz
+                            ? "bKash, Nagad, Cards (BD)"
+                            : "Add SSLCommerz sandbox keys",
+                          configured: availableMethods.sslcommerz,
+                        },
+                      ] as const
+                    ).map((option) => {
+                      const active = paymentMethod === option.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => setPaymentMethod(option.id)}
+                          className={cn(
+                            "flex items-start justify-between rounded-xl border p-3 text-left transition-all",
+                            active
+                              ? "border-primary bg-primary/5 ring-1 ring-primary"
+                              : "border-border hover:border-primary/40",
+                          )}
+                        >
+                          <div>
+                            <p className="text-sm font-semibold">{option.title}</p>
+                            <p className="text-xs text-muted-foreground">{option.subtitle}</p>
+                          </div>
+                          {option.configured && (
+                            <Badge variant="secondary" className="text-[10px]">
+                              Ready
+                            </Badge>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-900 flex items-start gap-2.5">
                   <Lock className="h-4 w-4 shrink-0 mt-0.5 text-emerald-700" />
                   <span>
                     Final price is verified strictly from our server database before initializing
-                    your SSLCommerz payment session.
+                    your {getPaymentMethodLabel(paymentMethod)} payment session.
                   </span>
                 </div>
 
@@ -255,12 +323,12 @@ export default function CheckoutPage() {
                   {submitting ? (
                     <>
                       <Loader2 className="mr-2 h-4.5 w-4.5 animate-spin" />
-                      Connecting to SSLCommerz...
+                      Connecting to {getPaymentMethodLabel(paymentMethod)}...
                     </>
                   ) : (
                     <>
                       <CreditCard className="mr-2 h-4.5 w-4.5" />
-                      Pay {formatBDT(listing.price)} via SSLCommerz
+                      Pay {formatBDT(listing.price)} via {getPaymentMethodLabel(paymentMethod)}
                     </>
                   )}
                 </Button>

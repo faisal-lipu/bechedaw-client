@@ -23,7 +23,7 @@ function PaymentFailContent() {
           <div className="space-y-1.5">
             <h1 className="font-heading text-2xl font-extrabold">Payment Failed</h1>
             <p className="text-sm text-muted-foreground">
-              {reason || "Your SSLCommerz payment could not be completed or verified."}
+              {reason || "Your payment could not be completed or verified."}
             </p>
           </div>
           {orderId && (

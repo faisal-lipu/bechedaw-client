@@ -21,6 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate } from "@/lib/format";
+import { initiateOrderPayment } from "@/lib/payment";
 import { downloadOrderReceipt } from "@/lib/receipt";
 import { cn } from "@/lib/utils";
 import type { OrderItem } from "@/types/marketplace";
@@ -77,11 +78,7 @@ export function OrderDetailsView({ orderId, backHref }: OrderDetailsViewProps) {
     if (!order) return;
     setBusy(true);
     try {
-      const session = await apiFetch<{ gatewayUrl: string }>("/payments/sslcommerz/init", {
-        method: "POST",
-        authRequired: true,
-        body: JSON.stringify({ orderId: order._id }),
-      });
+      const { session } = await initiateOrderPayment(order._id);
       window.location.href = session.gatewayUrl;
     } catch (err) {
       toast.error((err as Error).message || "Payment initialization failed.");
@@ -160,7 +157,7 @@ export function OrderDetailsView({ orderId, backHref }: OrderDetailsViewProps) {
           {order.status === "pending" && order.paymentStatus !== "paid" && (
             <Button disabled={busy} onClick={handlePayNow} className="rounded-xl">
               <CreditCard className="mr-2 h-4 w-4" />
-              Pay Now via SSLCommerz
+              Pay Now
             </Button>
           )}
           {order.status === "shipped" && order.paymentStatus === "paid" && (

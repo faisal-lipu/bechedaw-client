@@ -22,7 +22,7 @@ function PaymentCancelContent() {
           <div className="space-y-1.5">
             <h1 className="font-heading text-2xl font-extrabold">Payment Cancelled</h1>
             <p className="text-sm text-muted-foreground">
-              You cancelled the SSLCommerz checkout session. No charges were made.
+              You cancelled the checkout session. No charges were made.
             </p>
           </div>
           {orderId && (
