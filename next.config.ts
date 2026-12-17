@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    const target = process.env.BACKEND_API_PROXY_TARGET?.replace(/\/+$/, "");
+    if (!target) return [];
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${target}/api/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
