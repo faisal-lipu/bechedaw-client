@@ -2,8 +2,9 @@
 
 **Bechedaw.com** is a full-stack, role-based community marketplace for buying and selling verified pre-owned goods in Bangladesh. It replaces chaotic social media groups with verified sellers, moderated listings, backend-driven search, Stripe & SSLCommerz secure payments, verified buyer reviews, MongoDB aggregation analytics, and an AI shopping assistant (**Bechedaw Assistant**).
 
-- **Live Site URL:** `https://bechedaw.vercel.app` *(update with your deployed Vercel URL)*
-- **Backend Repository:** `https://github.com/faisal-lipu/bechedaw-server`
+- **Live Site URL:** https://bechedaw-client.vercel.app
+- **Live API URL:** https://bechedaw-server-eight.vercel.app
+- **Backend Repository:** https://github.com/faisal-lipu/bechedaw-server
 
 ---
 
