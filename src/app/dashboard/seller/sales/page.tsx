@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Download, Store, Truck } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, Download, Star, Store, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { StatusBadge } from "@/components/dashboard/StatusBadge";
@@ -74,13 +75,33 @@ export default function SellerSalesPage() {
             <tbody className="divide-y divide-border">
               {sales.map((order) => (
                 <tr key={order._id} className="hover:bg-muted/25">
-                  <td className="px-5 py-4">
-                    <p className="font-heading font-bold">
-                      {order.listing?.title || order.listingSnapshot?.title}
-                    </p>
+                  <td className="px-5 py-4 space-y-1">
+                    {order.listing?._id ? (
+                      <Link
+                        href={`/listings/${order.listing._id}`}
+                        className="font-heading font-bold hover:text-primary hover:underline"
+                      >
+                        {order.listing?.title || order.listingSnapshot?.title}
+                      </Link>
+                    ) : (
+                      <p className="font-heading font-bold">
+                        {order.listing?.title || order.listingSnapshot?.title}
+                      </p>
+                    )}
                     <p className="font-mono text-xs text-muted-foreground">
                       #{order._id.slice(-8)} &bull; {formatDate(order.createdAt)}
                     </p>
+                    {order.review && (
+                      <div className="mt-1 inline-flex max-w-xs flex-col rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-xs text-amber-950">
+                        <span className="inline-flex items-center gap-1 font-semibold">
+                          <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                          Buyer Review: {order.review.rating}/5
+                        </span>
+                        <span className="text-[11px] text-amber-900/90 line-clamp-2">
+                          &ldquo;{order.review.comment}&rdquo;
+                        </span>
+                      </div>
+                    )}
                   </td>
                   <td className="px-4 py-4 text-xs">
                     <p className="font-semibold text-foreground">

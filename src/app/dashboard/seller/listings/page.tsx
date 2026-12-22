@@ -115,16 +115,21 @@ export default function SellerListingsPage() {
                   <tr key={item._id} className="hover:bg-muted/25">
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.images?.[0] || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"}
-                          alt={item.title}
-                          className="h-11 w-11 rounded-lg object-cover border border-border shrink-0"
-                        />
+                        <Link href={`/listings/${item._id}`} className="shrink-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={item.images?.[0] || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"}
+                            alt={item.title}
+                            className="h-11 w-11 rounded-lg object-cover border border-border transition-opacity hover:opacity-85"
+                          />
+                        </Link>
                         <div className="min-w-0">
-                          <p className="font-heading font-bold truncate max-w-[230px]">
+                          <Link
+                            href={`/listings/${item._id}`}
+                            className="font-heading block font-bold truncate max-w-[230px] hover:text-primary hover:underline"
+                          >
                             {item.title}
-                          </p>
+                          </Link>
                           <p className="text-xs text-muted-foreground">{item.location}</p>
                         </div>
                       </div>
