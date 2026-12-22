@@ -45,7 +45,12 @@ export default function RootLayout({
           <LayoutShell>{children}</LayoutShell>
           <BechedawAssistant />
         </AuthProvider>
-        <Toaster richColors position="top-right" />
+        <Toaster
+          richColors
+          position="top-right"
+          duration={10000}
+          toastOptions={{ duration: 10000 }}
+        />
       </body>
     </html>
   );
