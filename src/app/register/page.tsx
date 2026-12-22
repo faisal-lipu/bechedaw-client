@@ -15,7 +15,7 @@ import { authClient } from "@/lib/auth-client";
 function RegisterFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { refreshUser } = useAuth();
+  const { hydrateUserFromAuth, refreshUser } = useAuth();
 
   const initialRole = searchParams.get("role") === "sell" ? "sell" : "buy";
 
@@ -76,7 +76,7 @@ function RegisterFormContent() {
           : {}),
       };
 
-      const { error } = await authClient.signUp.email(
+      const { data, error } = await authClient.signUp.email(
         payload as Parameters<typeof authClient.signUp.email>[0],
       );
 
@@ -87,7 +87,13 @@ function RegisterFormContent() {
         return;
       }
 
-      await refreshUser();
+      const authUser = data?.user as unknown as Record<string, unknown> | undefined;
+      if (authUser) {
+        hydrateUserFromAuth(authUser);
+        void refreshUser();
+      } else {
+        await refreshUser();
+      }
 
       if (accountType === "sell") {
         toast.success(

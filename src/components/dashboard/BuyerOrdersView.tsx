@@ -87,12 +87,16 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
 
   const handleConfirmCancel = async () => {
     if (!cancelTarget) return;
-    setBusyId(cancelTarget._id);
+    const targetId = cancelTarget._id;
+    setBusyId(targetId);
     try {
-      await apiFetch(`/orders/${cancelTarget._id}/cancel`, {
+      await apiFetch(`/orders/${targetId}/cancel`, {
         method: "PATCH",
         authRequired: true,
       });
+      setOrders((prev) =>
+        prev.map((o) => (o._id === targetId ? { ...o, status: "cancelled" } : o)),
+      );
       toast.success("Order cancelled.");
       setCancelTarget(null);
       loadOrders();

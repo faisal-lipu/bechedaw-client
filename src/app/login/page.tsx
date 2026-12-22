@@ -20,7 +20,7 @@ const DEMO_ACCOUNTS = [
 function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { refreshUser } = useAuth();
+  const { hydrateUserFromAuth, refreshUser } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -41,7 +41,7 @@ function LoginFormContent() {
 
     setSubmitting(true);
     try {
-      const { error } = await authClient.signIn.email({
+      const { data, error } = await authClient.signIn.email({
         email: email.trim(),
         password,
       });
@@ -53,7 +53,15 @@ function LoginFormContent() {
         return;
       }
 
-      const profile = await refreshUser();
+      const authUser = data?.user as unknown as Record<string, unknown> | undefined;
+      const profile = authUser
+        ? hydrateUserFromAuth(authUser)
+        : await refreshUser();
+
+      if (authUser) {
+        void refreshUser();
+      }
+
       toast.success(`Welcome back${profile?.name ? `, ${profile.name}` : ""}!`);
 
       const roleDashboard =

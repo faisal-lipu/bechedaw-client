@@ -17,10 +17,28 @@ interface AuthContextValue {
   user: UserProfile | null;
   isLoading: boolean;
   refreshUser: () => Promise<UserProfile | null>;
+  hydrateUserFromAuth: (rawUser: Record<string, unknown>) => UserProfile;
   signOut: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+function mapAuthUserToProfile(raw: Record<string, unknown>): UserProfile {
+  return {
+    id: String(raw.id || ""),
+    name: String(raw.name || "User"),
+    email: String(raw.email || ""),
+    profileImage: typeof raw.image === "string" ? raw.image : typeof raw.profileImage === "string" ? raw.profileImage : "",
+    phone: typeof raw.phone === "string" ? raw.phone : "",
+    address: typeof raw.address === "string" ? raw.address : "",
+    role: (raw.role as UserProfile["role"]) || "user",
+    sellerStatus: (raw.sellerStatus as UserProfile["sellerStatus"]) ?? null,
+    businessName: typeof raw.businessName === "string" ? raw.businessName : "",
+    businessDescription: typeof raw.businessDescription === "string" ? raw.businessDescription : "",
+    isBanned: Boolean(raw.isBanned),
+    wishlist: Array.isArray(raw.wishlist) ? (raw.wishlist as string[]) : [],
+  };
+}
 
 async function fetchCurrentUser(): Promise<UserProfile | null> {
   try {
@@ -62,6 +80,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return profile;
   }, []);
 
+  const hydrateUserFromAuth = useCallback((rawUser: Record<string, unknown>): UserProfile => {
+    const profile = mapAuthUserToProfile(rawUser);
+    setUser(profile);
+    setIsLoading(false);
+    return profile;
+  }, []);
+
   useEffect(() => {
     let active = true;
     fetchCurrentUser().then((profile) => {
@@ -89,9 +114,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       isLoading,
       refreshUser,
+      hydrateUserFromAuth,
       signOut: handleSignOut,
     }),
-    [user, isLoading, refreshUser, handleSignOut],
+    [user, isLoading, refreshUser, hydrateUserFromAuth, handleSignOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
