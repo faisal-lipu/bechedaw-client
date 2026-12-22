@@ -135,9 +135,10 @@ export function DashboardShell({
         : "Buyer Workspace";
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] bg-muted/25">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-card lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)]">
+    <div className="min-h-[calc(100vh-4rem)] bg-muted/25">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Desktop Sidebar */}
+        <aside className="hidden w-64 shrink-0 flex-col border-x border-border bg-card lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)]">
         <div className="flex h-14 items-center gap-2 border-b border-border px-5">
           <ShieldCheck className="h-4 w-4 text-primary" />
           <span className="font-heading text-sm font-bold tracking-tight text-foreground">
@@ -266,7 +267,7 @@ export function DashboardShell({
           </h1>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 py-4 sm:py-6 lg:py-8 lg:pl-8">
           {isPendingOrRejectedSeller ? (
             <div className="mx-auto max-w-xl py-12">
               <Card className="rounded-3xl border-amber-200 bg-card shadow-sm">
@@ -312,6 +313,7 @@ export function DashboardShell({
             children
           )}
         </main>
+      </div>
       </div>
     </div>
   );
