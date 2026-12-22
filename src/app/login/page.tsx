@@ -56,14 +56,23 @@ function LoginFormContent() {
       const profile = await refreshUser();
       toast.success(`Welcome back${profile?.name ? `, ${profile.name}` : ""}!`);
 
-      if (redirectTo && redirectTo.startsWith("/")) {
+      const roleDashboard =
+        profile?.role === "admin"
+          ? "/dashboard/admin"
+          : profile?.role === "seller"
+            ? "/dashboard/seller"
+            : "/dashboard/user";
+
+      const isMismatchedDashboardRedirect =
+        redirectTo &&
+        ((redirectTo.startsWith("/dashboard/admin") && profile?.role !== "admin") ||
+          (redirectTo.startsWith("/dashboard/seller") && profile?.role !== "seller") ||
+          (redirectTo.startsWith("/dashboard/user") && profile?.role !== "user"));
+
+      if (redirectTo && redirectTo.startsWith("/") && !isMismatchedDashboardRedirect) {
         router.push(redirectTo);
-      } else if (profile?.role === "admin") {
-        router.push("/dashboard/admin");
-      } else if (profile?.role === "seller") {
-        router.push("/dashboard/seller");
       } else {
-        router.push("/dashboard/user");
+        router.push(roleDashboard);
       }
     } catch {
       setErrorMsg("Unable to sign in right now. Please try again.");
