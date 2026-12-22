@@ -163,16 +163,16 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
 
   return (
     <div className="space-y-4">
-      <div className="hidden overflow-hidden rounded-2xl border border-border bg-card lg:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-border bg-card lg:block">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-border bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
             <tr>
               <th className="px-5 py-3.5">Order &amp; Item</th>
-              <th className="px-4 py-3.5">Date</th>
-              <th className="px-4 py-3.5">Amount</th>
-              <th className="px-4 py-3.5">Payment</th>
-              <th className="px-4 py-3.5">Order Status</th>
-              <th className="px-5 py-3.5 text-right">Actions</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Date</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Amount</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Payment</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Order Status</th>
+              <th className="px-5 py-3.5 text-right whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -184,18 +184,20 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
                   </p>
                   <p className="font-mono text-xs text-muted-foreground">#{order._id.slice(-8)}</p>
                 </td>
-                <td className="px-4 py-4 text-xs text-muted-foreground">
+                <td className="px-4 py-4 text-xs text-muted-foreground whitespace-nowrap">
                   {formatDate(order.createdAt)}
                 </td>
-                <td className="px-4 py-4 font-bold text-primary">{formatBDT(order.amount)}</td>
-                <td className="px-4 py-4">
+                <td className="px-4 py-4 font-bold text-primary whitespace-nowrap">
+                  {formatBDT(order.amount)}
+                </td>
+                <td className="px-4 py-4 whitespace-nowrap">
                   <StatusBadge status={order.paymentStatus} />
                 </td>
-                <td className="px-4 py-4">
+                <td className="px-4 py-4 whitespace-nowrap">
                   <StatusBadge status={order.status} />
                 </td>
-                <td className="px-5 py-4">
-                  <div className="flex flex-wrap justify-end gap-2">
+                <td className="px-5 py-4 whitespace-nowrap">
+                  <div className="flex flex-nowrap items-center justify-end gap-1.5">
                     <Link
                       href={`${orderDetailsBasePath}/${order._id}`}
                       className={cn(buttonVariants({ variant: "outline", size: "sm" }), "rounded-lg")}
@@ -232,7 +234,9 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
                           variant="ghost"
                           disabled={busyId === order._id}
                           onClick={() => setCancelTarget(order)}
-                          className="rounded-lg text-destructive hover:text-destructive"
+                          aria-label="Cancel order"
+                          title="Cancel order"
+                          className="rounded-lg px-2 text-destructive hover:text-destructive"
                         >
                           <XCircle className="h-4 w-4" />
                         </Button>
