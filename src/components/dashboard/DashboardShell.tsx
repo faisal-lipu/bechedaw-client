@@ -28,7 +28,6 @@ import {
 import { toast } from "sonner";
 import { Logo } from "@/components/layout/Logo";
 import { useAuth } from "@/components/providers/AuthProvider";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -253,37 +252,18 @@ export function DashboardShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-16 z-30 flex h-14 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open dashboard menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border lg:hidden"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <h1 className="font-heading text-lg font-extrabold tracking-tight sm:text-xl truncate">
-              {title}
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-semibold leading-none">{user.name}</p>
-              <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-                <ShieldCheck className="h-3 w-3" />
-                {user.role}
-                {user.role === "seller" && user.sellerStatus ? ` • ${user.sellerStatus}` : ""}
-              </p>
-            </div>
-            <Avatar className="h-9 w-9 border border-border">
-              <AvatarImage src={user.profileImage} alt={user.name} />
-              <AvatarFallback className="bg-primary/15 text-primary text-xs font-bold">
-                {user.name.slice(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-          </div>
+        <header className="sticky top-16 z-30 flex h-14 items-center justify-center border-b border-border bg-card/95 px-14 backdrop-blur-md lg:px-8">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open dashboard menu"
+            className="absolute left-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+          <h1 className="font-heading text-center text-lg font-extrabold tracking-tight sm:text-xl whitespace-nowrap truncate">
+            {title}
+          </h1>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
