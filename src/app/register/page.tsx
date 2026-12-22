@@ -12,9 +12,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { authClient } from "@/lib/auth-client";
 
-const DEFAULT_AVATAR =
-  "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400";
-
 function RegisterFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -69,7 +66,7 @@ function RegisterFormContent() {
         name: name.trim(),
         email: email.trim(),
         password,
-        image: profileImage.trim() || DEFAULT_AVATAR,
+        ...(profileImage.trim() ? { image: profileImage.trim() } : {}),
         accountType,
         ...(accountType === "sell"
           ? {
