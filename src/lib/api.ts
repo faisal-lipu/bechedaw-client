@@ -5,6 +5,11 @@ let cachedJwt: string | null = null;
 let cachedJwtFetchedAt = 0;
 const JWT_CACHE_TTL_MS = 10 * 60 * 1000;
 
+export function setCachedJwt(token: string) {
+  cachedJwt = token;
+  cachedJwtFetchedAt = Date.now();
+}
+
 export function clearCachedJwt() {
   cachedJwt = null;
   cachedJwtFetchedAt = 0;

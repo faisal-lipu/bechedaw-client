@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { apiFetch, clearCachedJwt } from "@/lib/api";
+import { apiFetch, clearCachedJwt, setCachedJwt } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import type { UserProfile } from "@/types/marketplace";
 
@@ -24,10 +24,24 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 async function fetchCurrentUser(): Promise<UserProfile | null> {
   try {
-    const sessionRes = await authClient.getSession();
+    let prefetchedJwt: string | null = null;
+    const sessionRes = await authClient.getSession({
+      fetchOptions: {
+        onSuccess(ctx) {
+          const jwt = ctx.response.headers.get("set-auth-jwt");
+          if (jwt) {
+            prefetchedJwt = jwt;
+          }
+        },
+      },
+    });
     if (!sessionRes.data?.session) {
       clearCachedJwt();
       return null;
+    }
+
+    if (prefetchedJwt) {
+      setCachedJwt(prefetchedJwt);
     }
 
     return await apiFetch<UserProfile>("/me", { authRequired: true });
