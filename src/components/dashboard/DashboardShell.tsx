@@ -29,7 +29,7 @@ import { toast } from "sonner";
 import { Logo } from "@/components/layout/Logo";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -155,24 +155,24 @@ export function DashboardShell({
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 cursor-pointer"
+          >
+            <LogOut className="h-4 w-4 shrink-0" />
+            <span>Logout</span>
+          </button>
         </nav>
 
-        <div className="border-t border-border p-4 space-y-2">
+        <div className="border-t border-border p-4">
           <Link
-            href="/listings"
+            href="/"
             className={cn(buttonVariants({ variant: "outline" }), "w-full justify-start rounded-xl")}
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Marketplace Home
           </Link>
-          <Button
-            variant="ghost"
-            onClick={handleLogout}
-            className="w-full justify-start rounded-xl text-destructive hover:bg-destructive/10 hover:text-destructive"
-          >
-            <LogOut className="mr-2 h-4 w-4" />
-            Logout
-          </Button>
         </div>
       </aside>
 
@@ -215,18 +215,27 @@ export function DashboardShell({
                   </Link>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => {
+                  setSidebarOpen(false);
+                  void handleLogout();
+                }}
+                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 cursor-pointer"
+              >
+                <LogOut className="h-4 w-4 shrink-0" />
+                <span>Logout</span>
+              </button>
             </nav>
-            <div className="border-t border-border p-4 space-y-2">
+            <div className="border-t border-border p-4">
               <Link
                 href="/"
                 onClick={() => setSidebarOpen(false)}
-                className={cn(buttonVariants({ variant: "outline" }), "w-full rounded-xl")}
+                className={cn(buttonVariants({ variant: "outline" }), "w-full justify-start rounded-xl")}
               >
+                <ArrowLeft className="mr-2 h-4 w-4" />
                 Marketplace Home
               </Link>
-              <Button variant="destructive" onClick={handleLogout} className="w-full rounded-xl">
-                Logout
-              </Button>
             </div>
           </aside>
         </div>
