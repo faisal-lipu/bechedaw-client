@@ -9,15 +9,11 @@ export function LayoutShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isDashboard = pathname.startsWith("/dashboard");
 
-  if (isDashboard) {
-    return <>{children}</>;
-  }
-
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">{children}</main>
-      <Footer />
+      {!isDashboard && <Footer />}
     </div>
   );
 }
