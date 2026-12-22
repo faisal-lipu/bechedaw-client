@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Loader2, Star } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
@@ -162,16 +163,50 @@ export default function UserReviewsPage() {
               ) : (
                 <div className="space-y-3">
                   {submitted.map((r) => (
-                    <div key={r._id} className="rounded-xl border border-border/70 p-4 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <p className="font-heading font-bold">
-                            {r.listing?.title || "Marketplace Item"}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            Seller: {r.seller?.businessName || r.seller?.name || "Seller"} &bull;{" "}
-                            {formatDate(r.createdAt)}
-                          </p>
+                    <div key={r._id} className="rounded-xl border border-border/70 p-4 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {r.listing?._id ? (
+                            <Link href={`/listings/${r.listing._id}`} className="shrink-0">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={
+                                  r.listing.images?.[0] ||
+                                  "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                                }
+                                alt={r.listing.title || "Marketplace Item"}
+                                className="h-12 w-12 rounded-lg object-cover border border-border transition-opacity hover:opacity-85"
+                              />
+                            </Link>
+                          ) : (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={
+                                r.listing?.images?.[0] ||
+                                "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                              }
+                              alt={r.listing?.title || "Marketplace Item"}
+                              className="h-12 w-12 rounded-lg object-cover border border-border shrink-0"
+                            />
+                          )}
+                          <div className="min-w-0">
+                            {r.listing?._id ? (
+                              <Link
+                                href={`/listings/${r.listing._id}`}
+                                className="font-heading block font-bold truncate hover:text-primary hover:underline"
+                              >
+                                {r.listing.title || "Marketplace Item"}
+                              </Link>
+                            ) : (
+                              <p className="font-heading font-bold truncate">
+                                {r.listing?.title || "Marketplace Item"}
+                              </p>
+                            )}
+                            <p className="text-xs text-muted-foreground">
+                              Seller: {r.seller?.businessName || r.seller?.name || "Seller"} &bull;{" "}
+                              {formatDate(r.createdAt)}
+                            </p>
+                          </div>
                         </div>
                         <div className="flex items-center gap-0.5 text-amber-500">
                           {Array.from({ length: r.rating }).map((_, idx) => (

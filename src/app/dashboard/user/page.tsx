@@ -34,14 +34,18 @@ interface UserAnalytics {
     status: string;
     paymentStatus: string;
     createdAt: string;
+    listingId?: string;
     listingTitle: string;
+    listingImage?: string;
   }>;
   recentReviews: Array<{
     _id: string;
     rating: number;
     comment: string;
     createdAt: string;
+    listingId?: string;
     listingTitle?: string;
+    listingImage?: string;
   }>;
   monthlySpend: Array<{
     month: string;
@@ -179,11 +183,22 @@ export default function UserDashboardPage() {
                         href={`/dashboard/user/orders/${order._id}`}
                         className="flex items-center justify-between rounded-xl border border-border/70 p-3 hover:bg-muted/40"
                       >
-                        <div className="min-w-0 pr-3">
-                          <p className="truncate text-sm font-semibold">{order.listingTitle}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {formatDate(order.createdAt)}
-                          </p>
+                        <div className="flex items-center gap-3 min-w-0 pr-3">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={
+                              order.listingImage ||
+                              "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                            }
+                            alt={order.listingTitle || "Order item"}
+                            className="h-10 w-10 rounded-lg object-cover border border-border shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold">{order.listingTitle}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {formatDate(order.createdAt)}
+                            </p>
+                          </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <span className="text-sm font-bold text-primary">
@@ -216,12 +231,32 @@ export default function UserDashboardPage() {
                 ) : (
                   <div className="space-y-3">
                     {data.recentReviews.map((review) => (
-                      <div key={review._id} className="rounded-xl border border-border/70 p-3 space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold truncate">
-                            {review.listingTitle || "Completed Order"}
-                          </span>
-                          <span className="text-xs font-bold text-amber-600">
+                      <div key={review._id} className="rounded-xl border border-border/70 p-3 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={
+                                review.listingImage ||
+                                "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                              }
+                              alt={review.listingTitle || "Reviewed item"}
+                              className="h-9 w-9 rounded-lg object-cover border border-border shrink-0"
+                            />
+                            {review.listingId ? (
+                              <Link
+                                href={`/listings/${review.listingId}`}
+                                className="text-xs font-semibold truncate hover:text-primary hover:underline"
+                              >
+                                {review.listingTitle || "Completed Order"}
+                              </Link>
+                            ) : (
+                              <span className="text-xs font-semibold truncate">
+                                {review.listingTitle || "Completed Order"}
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-xs font-bold text-amber-600 shrink-0">
                             {review.rating} ★
                           </span>
                         </div>

@@ -225,20 +225,44 @@ export function OrderDetailsView({ orderId, backHref }: OrderDetailsViewProps) {
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="flex gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={
-                  order.listing?.images?.[0] ||
-                  order.listingSnapshot?.image ||
-                  "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
-                }
-                alt={order.listing?.title || "Item"}
-                className="h-20 w-20 rounded-xl object-cover border border-border"
-              />
+              {order.listing?._id ? (
+                <Link href={`/listings/${order.listing._id}`} className="shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={
+                      order.listing?.images?.[0] ||
+                      order.listingSnapshot?.image ||
+                      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+                    }
+                    alt={order.listing?.title || "Item"}
+                    className="h-20 w-20 rounded-xl object-cover border border-border transition-opacity hover:opacity-85"
+                  />
+                </Link>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={
+                    order.listing?.images?.[0] ||
+                    order.listingSnapshot?.image ||
+                    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+                  }
+                  alt={order.listing?.title || "Item"}
+                  className="h-20 w-20 rounded-xl object-cover border border-border shrink-0"
+                />
+              )}
               <div className="space-y-1">
-                <p className="font-heading font-bold">
-                  {order.listing?.title || order.listingSnapshot?.title}
-                </p>
+                {order.listing?._id ? (
+                  <Link
+                    href={`/listings/${order.listing._id}`}
+                    className="font-heading block font-bold hover:text-primary hover:underline"
+                  >
+                    {order.listing?.title || order.listingSnapshot?.title}
+                  </Link>
+                ) : (
+                  <p className="font-heading font-bold">
+                    {order.listing?.title || order.listingSnapshot?.title}
+                  </p>
+                )}
                 <p className="font-heading text-lg font-extrabold text-primary">
                   {formatBDT(order.amount)}
                 </p>

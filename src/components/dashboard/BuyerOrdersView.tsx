@@ -183,10 +183,48 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
             {orders.map((order) => (
               <tr key={order._id} className="hover:bg-muted/25">
                 <td className="px-5 py-4">
-                  <p className="font-heading font-bold text-foreground line-clamp-1">
-                    {order.listing?.title || order.listingSnapshot?.title || "Listing"}
-                  </p>
-                  <p className="font-mono text-xs text-muted-foreground">#{order._id.slice(-8)}</p>
+                  <div className="flex items-center gap-3">
+                    {order.listing?._id ? (
+                      <Link href={`/listings/${order.listing._id}`} className="shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            order.listing?.images?.[0] ||
+                            order.listingSnapshot?.image ||
+                            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                          }
+                          alt={order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                          className="h-11 w-11 rounded-lg object-cover border border-border transition-opacity hover:opacity-85"
+                        />
+                      </Link>
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={
+                          order.listing?.images?.[0] ||
+                          order.listingSnapshot?.image ||
+                          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                        }
+                        alt={order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                        className="h-11 w-11 rounded-lg object-cover border border-border shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      {order.listing?._id ? (
+                        <Link
+                          href={`/listings/${order.listing._id}`}
+                          className="font-heading block font-bold text-foreground line-clamp-1 hover:text-primary hover:underline"
+                        >
+                          {order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                        </Link>
+                      ) : (
+                        <p className="font-heading font-bold text-foreground line-clamp-1">
+                          {order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                        </p>
+                      )}
+                      <p className="font-mono text-xs text-muted-foreground">#{order._id.slice(-8)}</p>
+                    </div>
+                  </div>
                 </td>
                 <td className="px-4 py-4 text-xs text-muted-foreground whitespace-nowrap">
                   {formatDate(order.createdAt)}
@@ -284,15 +322,51 @@ export function BuyerOrdersView({ orderDetailsBasePath }: BuyerOrdersViewProps) 
           <Card key={order._id} className="rounded-2xl border-border/80">
             <CardContent className="space-y-3 p-4">
               <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="font-heading font-bold">
-                    {order.listing?.title || order.listingSnapshot?.title || "Listing"}
-                  </p>
-                  <p className="font-mono text-xs text-muted-foreground">
-                    #{order._id.slice(-8)} &bull; {formatDate(order.createdAt)}
-                  </p>
+                <div className="flex items-center gap-3 min-w-0">
+                  {order.listing?._id ? (
+                    <Link href={`/listings/${order.listing._id}`} className="shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          order.listing?.images?.[0] ||
+                          order.listingSnapshot?.image ||
+                          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                        }
+                        alt={order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                        className="h-11 w-11 rounded-lg object-cover border border-border"
+                      />
+                    </Link>
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={
+                        order.listing?.images?.[0] ||
+                        order.listingSnapshot?.image ||
+                        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200"
+                      }
+                      alt={order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                      className="h-11 w-11 rounded-lg object-cover border border-border shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    {order.listing?._id ? (
+                      <Link
+                        href={`/listings/${order.listing._id}`}
+                        className="font-heading block font-bold truncate hover:text-primary hover:underline"
+                      >
+                        {order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                      </Link>
+                    ) : (
+                      <p className="font-heading font-bold truncate">
+                        {order.listing?.title || order.listingSnapshot?.title || "Listing"}
+                      </p>
+                    )}
+                    <p className="font-mono text-xs text-muted-foreground">
+                      #{order._id.slice(-8)} &bull; {formatDate(order.createdAt)}
+                    </p>
+                  </div>
                 </div>
-                <span className="font-heading font-extrabold text-primary">
+                <span className="font-heading shrink-0 font-extrabold text-primary">
                   {formatBDT(order.amount)}
                 </span>
               </div>
